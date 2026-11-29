@@ -39,5 +39,5 @@ Nginx 1.30 integrated, responding on 80 and 443 ports.
 
 **Kubernetes tools:**
 - kubectl 1.37.2
-- helm 3.13.2
+- helm 3.19.0
 - argo cli 4.1.7
