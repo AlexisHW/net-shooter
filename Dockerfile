@@ -4,9 +4,9 @@ FROM alpine:${ALPINE_TAG}
 LABEL maintainer="Aleksandr Dudkin <https://hww.ru>" \
     description="A Docker image with various network tools pre-installed."
 
-ARG KUBERNETES_RELEASE=v1.26.12
+ARG KUBERNETES_RELEASE=v1.37.2
 ARG ARCH=amd64
-ARG ARGO_VERSION=v3.5.2
+ARG ARGO_VERSION=v4.1.7
 
 RUN apk -U upgrade \
     && apk add --no-cache \
@@ -26,7 +26,7 @@ RUN apk -U upgrade \
         iputils \
         jq \
         kustomize \
-        ltrace \        
+        ltrace \
         net-tools \
         netcat-openbsd \
         ngrep \
@@ -36,16 +36,16 @@ RUN apk -U upgrade \
         procps \
         socat \
         speedtest-cli \
-        strace \        
+        strace \
         tcpdump \
         tcptraceroute \
-        vim \        
+        vim \
         wget \
-        py3-pip \        
+        py3-pip \
     && rm -rf /var/cache/apk/* \
     && echo 'export PS1="[network-tools]\$ "' >> /root/.bash_profile
 
-RUN curl -LO https://storage.googleapis.com/kubernetes-release/release/${KUBERNETES_RELEASE}/bin/linux/${ARCH}/kubectl \
+RUN curl -LO https://dl.k8s.io/release/${KUBERNETES_RELEASE}/bin/linux/amd64/kubectl \
     && chmod +x ./kubectl \
     && mv ./kubectl /usr/bin/kubectl
 
